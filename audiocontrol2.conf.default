@@ -23,7 +23,25 @@ lms=lmsmpris
 ShairportSync=shairport-sync
 
 [volume]
+# control=alsa (default) drives the ALSA software mixer. Works for every
+# source that flows through ALSA (AirPlay, Spotify, MPD, ...). It does NOT
+# affect sources that bypass ALSA - notably the optical input on DAC+ DSP
+# and Beocreate cards, see issue #43.
+#
+# control=dsp writes the HiFiBerry DSP volume register through
+# sigmatcpserver. Uses SigmaTCP (port 8086) by default, which is available on
+# every HiFiBerryOS install. Falls back to REST (port 13141) when
+# sigmatcpserver runs with --enable-rest. Affects every source that passes
+# through the DSP, including optical.
+control=alsa
 mixer_control=Master
+
+# Only used when control=dsp:
+#transport=auto        # auto | sigmatcp | rest
+#dsp_host=localhost
+#dsp_port=8086         # SigmaTCP
+#dsp_rest_port=13141   # REST fallback
+#dbrange=60
 
 [metadata_post]
 url=http://127.0.0.1:80/sources/metadata
